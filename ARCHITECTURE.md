@@ -44,6 +44,7 @@ Zero2One/
     lib/gamification/rules.ts  ✅ XP/streak/freeze (pure, tested next)
     lib/content/schemas.ts     ✅ Zod lesson/drill validation
     lib/content/content-id.ts  ✅ deterministic UUID v5 from seed slugs (remote sync unblocked)
+    lib/content/markdown.tsx   ✅ dependency-free Markdown→JSX renderer for lesson content
     lib/rbac.ts                ✅ role helpers
     lib/quiz/                  ✅ registry + scoring + zod schemas (classroomio-inspired)
     components/workspace/      ✅ DrillInterface (Monaco + resizable panes + quiz/XP wiring)

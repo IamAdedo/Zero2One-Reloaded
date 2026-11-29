@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, CheckCircle2, FlaskConical } from "lucide-react";
 import type { Drill, Lesson } from "@/lib/domain/types";
+import { MarkdownRenderer } from "@/components/workspace/MarkdownRenderer";
 
 export interface LessonViewProps {
   lesson: Lesson;
@@ -24,9 +25,7 @@ export function LessonView({ lesson, drill, moduleTitle }: LessonViewProps) {
       </div>
 
       <section className="rounded-lg border border-border bg-card p-6">
-        <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
-          {content.markdown}
-        </p>
+        <MarkdownRenderer markdown={content.markdown} />
       </section>
 
       <section className="space-y-3">
