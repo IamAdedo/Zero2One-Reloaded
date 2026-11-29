@@ -24,6 +24,7 @@ function LeaderboardPage() {
   if (xp > 0) entries.push({ id: "you", displayName: "You", xp, completedDrills: 0 });
   const board = buildLeaderboard(entries, metric, 20);
   const [first, second, third] = board;
+  const youEntry = board.find((e) => e.id === "you");
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -56,6 +57,32 @@ function LeaderboardPage() {
           <PodiumStep entry={third} height="h-16" medal="3rd" />
         </div>
       )}
+
+      {/* Your position summary */}
+      <div className="rounded-lg border border-border bg-card p-4 flex items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Your position
+          </p>
+          <p className="text-xl font-mono font-bold">
+            #{youEntry?.rank ?? "—"}
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Participants
+          </p>
+          <p className="text-xl font-mono font-bold">{board.length}</p>
+        </div>
+        <div className="text-right">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Metric
+          </p>
+          <p className="text-xl font-mono font-bold capitalize">
+            {metric === "xp" ? "total xp" : "drills passed"}
+          </p>
+        </div>
+      </div>
 
       <ol className="space-y-2">
         {board.map((entry) => (

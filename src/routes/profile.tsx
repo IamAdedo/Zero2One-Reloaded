@@ -7,6 +7,8 @@ import { useActivity } from "@/hooks/useActivity";
 import { useLocalStreak } from "@/hooks/useLocalStreak";
 import { usePlacement } from "@/hooks/usePlacement";
 import { communityBoard, buildLeaderboard } from "@/lib/leaderboard/ranking";
+import { BADGES, badgeForId, runBadgeEvaluation } from "@/lib/gamification/badges";
+import { BadgeShelf } from "@/components/gamification/BadgeShelf";
 import { getTrack } from "@/data/seed";
 import {
   getModuleForDrill,
@@ -35,6 +37,17 @@ function ProfilePage() {
     user?.email ?? user?.user_metadata?.full_name ?? "Learner";
 
   const completedModuleIds = Object.keys(completedModules);
+
+  const badgeCtx = {
+    xp,
+    drillsPassed,
+    modulesCompleted,
+    streak: streak.currentStreak,
+    placementsPassed: placed.length,
+  };
+  const { earned: earnedBadgeIds, justUnlocked } = runBadgeEvaluation(badgeCtx);
+  const earnedBadges = earnedBadgeIds.map((id) => badgeForId(id)!);
+  const justUnlockedBadges = justUnlocked.map((id) => badgeForId(id)!);
 
   return (
     <div className="space-y-6">
@@ -159,6 +172,27 @@ function ProfilePage() {
                 );
               })}
             </div>
+          )}
+        </div>
+
+        {/* Badges earned */}
+        <div className="rounded-lg border border-border bg-card p-5">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Badges
+            </h2>
+            {justUnlockedBadges.length > 0 && (
+              <span className="font-mono text-[10px] text-emerald-400">
+                New: {justUnlockedBadges.map((b) => b?.title).join(", ")}
+              </span>
+            )}
+          </div>
+          <BadgeShelf badges={earnedBadges} />
+          {earnedBadges.length === 0 && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Earn badges by passing drills, keeping streaks, and completing
+              modules.
+            </p>
           )}
         </div>
       </div>
