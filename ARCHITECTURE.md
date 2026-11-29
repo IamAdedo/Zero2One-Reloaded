@@ -28,7 +28,7 @@ Legacy remote stays `https://github.com/IamAdedo/zero2one` (untouched).
 | Code execution/autograde | Anubis `autograde.py`/`shell_autograde`; learnhouse `code_execution.py`; Frappe `code_runner.py` + `exerciseRunFlow.ts`; legacy `runners.ts`/Pyodide | **Legacy client runners** + **learnhouse/Frappe API shape** for server fallback (`src/server/execution.ts`) |
 | Course progression (Track→Course→Module→Lesson→Drill) | Legacy 5-tier + courselit viewer; Frappe Course→Chapter→Lesson; LMS-Udemy-Type publish/enroll/progress | **Legacy 5-tier** (kept) + Frappe enrollment guards + Udemy publish toggle |
 | Auth/RBAC | Legacy `ROLE_PERMISSIONS`/`RoleGate`; learnhouse roles/MFA; Anubis GitHub OAuth guards | **Legacy** (kept); MFA/orgs deferred |
-| Gamification (XP/streak/freeze/leaderboard/heatmap/certificates) | Legacy only (no reference has XP/streak) | **Legacy** → `src/lib/gamification/rules.ts` ✅ ported; heatmap + certificates ✅ shipped; leaderboard/milestones pending |
+| Gamification (XP/streak/freeze/leaderboard/heatmap/certificates/profile) | Legacy only (no reference has XP/streak) | **Legacy** → `src/lib/gamification/rules.ts` ✅ ported; heatmap + certificates ✅ shipped; profile ✅ shipped; leaderboard/milestones pending |
 | Design system | classroomio `packages/ui`; courselit page-blocks/primitives; legacy Tailwind tokens + shadcn | **Legacy tokens** + classroomio registry idea for `src/components/ui/` |
 | AI coach | Legacy `ai-coach.ts` (Gemini) | **Legacy** → `src/server/ai-coach.ts` (pending) |
 | Payments/monetization | courselit Stripe/Razorpay; ulearn transactions/credits; Udemy Stripe | Deferred — courselit Stripe pattern reserved |

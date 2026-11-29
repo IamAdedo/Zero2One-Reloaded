@@ -86,6 +86,12 @@ function RootComponent() {
               >
                 Certificates
               </Link>
+              <Link
+                to="/profile"
+                className="font-mono text-xs text-muted-foreground hover:text-foreground"
+              >
+                Profile
+              </Link>
               <span className="ml-auto flex items-center gap-2">
                 <SearchPalette />
                 <AuthButton />
