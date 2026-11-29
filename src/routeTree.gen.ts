@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as CertificatesIndexRouteImport } from './routes/certificates.index'
+import { Route as CertificatesModuleIdRouteImport } from './routes/certificates.$moduleId'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
@@ -39,6 +41,16 @@ const LeaderboardRoute = LeaderboardRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificatesIndexRoute = CertificatesIndexRouteImport.update({
+  id: '/certificates/',
+  path: '/certificates/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificatesModuleIdRoute = CertificatesModuleIdRouteImport.update({
+  id: '/certificates/$moduleId',
+  path: '/certificates/$moduleId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
@@ -82,11 +94,13 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/certificates/$moduleId': typeof CertificatesModuleIdRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/placement/$trackSlug': typeof PlacementTrackSlugRoute
   '/tracks/$slug': typeof TracksSlugRoute
   '/workspace/$drillId': typeof WorkspaceDrillIdRoute
+  '/certificates/': typeof CertificatesIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/tracks/': typeof TracksIndexRoute
 }
@@ -95,11 +109,13 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/certificates/$moduleId': typeof CertificatesModuleIdRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/placement/$trackSlug': typeof PlacementTrackSlugRoute
   '/tracks/$slug': typeof TracksSlugRoute
   '/workspace/$drillId': typeof WorkspaceDrillIdRoute
+  '/certificates': typeof CertificatesIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/tracks': typeof TracksIndexRoute
 }
@@ -109,11 +125,13 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/certificates/$moduleId': typeof CertificatesModuleIdRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/placement/$trackSlug': typeof PlacementTrackSlugRoute
   '/tracks/$slug': typeof TracksSlugRoute
   '/workspace/$drillId': typeof WorkspaceDrillIdRoute
+  '/certificates/': typeof CertificatesIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/tracks/': typeof TracksIndexRoute
 }
@@ -124,11 +142,13 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/login'
+    | '/certificates/$moduleId'
     | '/courses/$slug'
     | '/lessons/$lessonId'
     | '/placement/$trackSlug'
     | '/tracks/$slug'
     | '/workspace/$drillId'
+    | '/certificates/'
     | '/courses/'
     | '/tracks/'
   fileRoutesByTo: FileRoutesByTo
@@ -137,11 +157,13 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/login'
+    | '/certificates/$moduleId'
     | '/courses/$slug'
     | '/lessons/$lessonId'
     | '/placement/$trackSlug'
     | '/tracks/$slug'
     | '/workspace/$drillId'
+    | '/certificates'
     | '/courses'
     | '/tracks'
   id:
@@ -150,11 +172,13 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/login'
+    | '/certificates/$moduleId'
     | '/courses/$slug'
     | '/lessons/$lessonId'
     | '/placement/$trackSlug'
     | '/tracks/$slug'
     | '/workspace/$drillId'
+    | '/certificates/'
     | '/courses/'
     | '/tracks/'
   fileRoutesById: FileRoutesById
@@ -164,11 +188,13 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   LeaderboardRoute: typeof LeaderboardRoute
   LoginRoute: typeof LoginRoute
+  CertificatesModuleIdRoute: typeof CertificatesModuleIdRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
   PlacementTrackSlugRoute: typeof PlacementTrackSlugRoute
   TracksSlugRoute: typeof TracksSlugRoute
   WorkspaceDrillIdRoute: typeof WorkspaceDrillIdRoute
+  CertificatesIndexRoute: typeof CertificatesIndexRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
   TracksIndexRoute: typeof TracksIndexRoute
 }
@@ -201,6 +227,20 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificates/': {
+      id: '/certificates/'
+      path: '/certificates'
+      fullPath: '/certificates/'
+      preLoaderRoute: typeof CertificatesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificates/$moduleId': {
+      id: '/certificates/$moduleId'
+      path: '/certificates/$moduleId'
+      fullPath: '/certificates/$moduleId'
+      preLoaderRoute: typeof CertificatesModuleIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/': {
@@ -260,11 +300,13 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   LeaderboardRoute: LeaderboardRoute,
   LoginRoute: LoginRoute,
+  CertificatesModuleIdRoute: CertificatesModuleIdRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
   PlacementTrackSlugRoute: PlacementTrackSlugRoute,
   TracksSlugRoute: TracksSlugRoute,
   WorkspaceDrillIdRoute: WorkspaceDrillIdRoute,
+  CertificatesIndexRoute: CertificatesIndexRoute,
   CoursesIndexRoute: CoursesIndexRoute,
   TracksIndexRoute: TracksIndexRoute,
 }

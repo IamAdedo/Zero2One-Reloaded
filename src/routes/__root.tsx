@@ -80,6 +80,12 @@ function RootComponent() {
               >
                 Dashboard
               </Link>
+              <Link
+                to="/certificates"
+                className="font-mono text-xs text-muted-foreground hover:text-foreground"
+              >
+                Certificates
+              </Link>
               <span className="ml-auto flex items-center gap-2">
                 <SearchPalette />
                 <AuthButton />

@@ -369,6 +369,20 @@ export function modulesForCourse(courseId: string): SeedModule[] {
     .filter((m): m is SeedModule => m !== undefined);
 }
 
+export function trackContainingModule(moduleId: string): Track | undefined {
+  const trackId = Object.entries(TRACK_MODULES).find(
+    ([, ids]) => ids.includes(moduleId),
+  )?.[0];
+  return trackId ? TRACKS.find((t) => t.id === trackId) : undefined;
+}
+
+export function courseContainingModule(moduleId: string): Course | undefined {
+  const courseId = Object.entries(COURSE_MODULES).find(
+    ([, ids]) => ids.includes(moduleId),
+  )?.[0];
+  return courseId ? COURSES.find((c) => c.id === courseId) : undefined;
+}
+
 export function lessonsForModule(moduleId: string): Lesson[] {
   const mod = MODULES[moduleId];
   if (!mod) return [];
@@ -383,6 +397,15 @@ export function getDrill(id: string): Drill | undefined {
 
 export function getLesson(id: string): Lesson | undefined {
   return LESSONS[id];
+}
+
+export function getModule(moduleId: string): SeedModule | undefined {
+  return MODULES[moduleId];
+}
+
+/** Every drill that belongs to a module (grouped by its lesson). */
+export function drillsForModule(moduleId: string): Drill[] {
+  return listDrills().filter((d) => d.moduleId === moduleId);
 }
 
 export function moduleTitleFor(moduleId: string): string {

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
   DrillInterface,
@@ -17,7 +17,10 @@ import {
   getSupabaseBrowserClient,
 } from "@/lib/supabase/client";
 import { syncPassToRemote } from "@/lib/supabase/progress-sync";
-import { useWorkspaceStore } from "@/store/useWorkspaceStore";
+import {
+  isModuleComplete,
+  useWorkspaceStore,
+} from "@/store/useWorkspaceStore";
 
 export const Route = createFileRoute("/workspace/$drillId")({
   loader: ({ params }) => {
@@ -54,6 +57,11 @@ function WorkspacePage() {
   const startDrill = useWorkspaceStore((s) => s.startDrill);
   const addXp = useWorkspaceStore((s) => s.addXp);
   const xp = useWorkspaceStore((s) => s.xp);
+  const passDrill = useWorkspaceStore((s) => s.passDrill);
+  const markModuleComplete = useWorkspaceStore((s) => s.markModuleComplete);
+  const passedDrills = useWorkspaceStore((s) => s.passedDrills);
+  const completedModules = useWorkspaceStore((s) => s.completedModules);
+  const navigate = useNavigate();
   const { state: streak, recordActivity } = useLocalStreak();
   const { log: logActivity } = useActivity();
   const { user } = useAuth();
@@ -132,6 +140,19 @@ function WorkspacePage() {
             addXp(info.xpEarned);
             recordActivity();
             logActivity();
+            passDrill(drill.id);
+            const moduleId = drill.moduleId;
+            if (
+              moduleId &&
+              isModuleComplete(moduleId, passedDrills) &&
+              !(moduleId in completedModules)
+            ) {
+              markModuleComplete(moduleId);
+              void navigate({
+                to: "/certificates/$moduleId",
+                params: { moduleId },
+              });
+            }
             void syncPassToRemote(
               getSupabaseBrowserClient(browserSupabaseConfig()),
               user?.id ?? null,

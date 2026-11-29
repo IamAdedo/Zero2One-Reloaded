@@ -2,7 +2,7 @@
 
 ## Current Phase
 **Phase:** Foundation & Core Setup (Phase 2, step 1)
-**Last Updated:** 2026-11-10
+**Last Updated:** 2026-11-29
 
 ## Done this session
 - [x] Quiz registry `src/lib/quiz/` (registry/scoring/schemas/index, 11 smoke assertions green, tsc clean)
@@ -28,6 +28,7 @@
 - [x] Activity heatmap (`ActivityHeatmap` SVG grid 3m/6m/1y + `useActivity` timestamp log on drill pass; 12 smoke checks green)
 - [x] Pass feedback modal (`PassFeedbackModal` XP/tests/tries breakdown, auto-opens 400ms after green suite; 5 smoke checks green)
 - [x] Curriculum expansion: TypeScript track + Python Collections module (7 drills, 4 lessons, 3 courses, 6 placement questions; seed-integrity smoke green)
+- [x] Certificates on module completion (`passDrill`/`markModuleComplete` store tracking with localStorage persistence, `isModuleComplete` check, `/certificates` index + `/certificates/$moduleId` detail, Certificate component, header nav link)
 - [x] Relocated `zero2one` → `Zero2One-Legacy` (read-only, remote `IamAdedo/zero2one` intact)
 - [x] Created `./Zero2One`, `git init`, `origin → IamAdedo/Zero2One-Reloaded.git` (repo must exist on GitHub before push)
 - [x] Phase 1 audit: legacy routes/schemas/state/workspace/gamification mapped; 7 reference repos inventoried (see ARCHITECTURE.md matrix)
